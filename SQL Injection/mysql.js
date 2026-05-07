@@ -33,7 +33,8 @@ router.get('/example2/user/:id',  (req,res) => {
 router.get('/example3/user/:id',  (req,res) => {
     let userId = req.params.id;
     connection.query({
-        sql : "SELECT * FROM users WHERE id=" +userId
+        sql : "SELECT * FROM users WHERE id=?",
+        values: [userId]
     },(err, result) => {
         res.json(result);
     });
